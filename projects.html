@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Aadit Rao - Projects</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="projects.css" />
 </head>
 <body>
   <header class="header">
@@ -21,56 +22,82 @@
     </div>
   </header>
 
-  <main class="main">
-  <h1>Projects</h1>
-  <p>
-    Featured projects across systems programming, machine learning and game development, including coursework and independent work.
-    For a complete list of my games, see <a href="https://skyl1ne0.itch.io/" target="_blank" rel="noreferrer">my itch.io page</a>.
-  </p>
+  <main class="main projects-main">
+    <h1>Projects</h1>
+    <p>
+      Featured projects across systems programming, machine learning and game development, including coursework and independent work.
+      For a complete list of my games, see <a href="https://skyl1ne0.itch.io/" target="_blank" rel="noreferrer">my itch.io page</a>.
+    </p>
 
-  <div class="project-card">
-    <h3>Rejection Sampling Optimization</h3>
-    <div class="project-meta">UBC CPSC 440 &nbsp;·&nbsp; <a href="https://github.com/Aadit1004/RejectionSamplingOptimization" target="_blank" rel="noreferrer">github.com/Aadit1004/RejectionSamplingOptimization</a> &nbsp;·&nbsp; <a href="assets/pdfs/CPSC_440___Final_Report.pdf" target="_blank" rel="noreferrer">Final report (PDF)</a></div> 
-    <div class="project-tags">
-      <span class="tag">Machine Learning</span>
-      <span class="tag">Python</span>
+    <!-- To add a filter: add a button here and use the same value in a card's data-category.
+         A card can have several, e.g. data-category="systems networking" -->
+    <div class="filters" role="group" aria-label="Filter projects" hidden>
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="systems" aria-pressed="false">Systems</button>
+      <button type="button" data-filter="ml" aria-pressed="false">AI/ML</button>
+      <button type="button" data-filter="game" aria-pressed="false">Game Dev</button>
     </div>
-    <p>Developed and evaluated methods to improve rejection sampling efficiency using Gaussian mixture proposals, whitening-based reparameterization, and parallelized sampling.</p>
-    <img src="assets/images/mixture_complex_multimodal_target.png" alt="Mixture Gaussian screenshot" />
-  </div>
 
-  <div class="project-card">
-    <h3>Custom OS Kernel</h3>
-    <div class="project-meta">UBC CPSC 436A &nbsp;·&nbsp; <a href="assets/pdfs/Zander_436A_Report.pdf" target="_blank" rel="noreferrer">Final report (PDF)</a> &nbsp;·&nbsp; <em>Source code unavailable due to course policy</em></div>
-    <div class="project-tags">
-      <span class="tag">Systems</span>
-      <span class="tag">C</span>
+    <div class="project-grid">
+      <article class="project-card" data-category="ml">
+        <h3>Rejection Sampling Optimization</h3>
+        <div class="project-meta">UBC CPSC 440 &nbsp;·&nbsp; <a href="https://github.com/Aadit1004/RejectionSamplingOptimization" target="_blank" rel="noreferrer">github.com/Aadit1004/RejectionSamplingOptimization</a> &nbsp;·&nbsp; <a href="assets/pdfs/CPSC_440___Final_Report.pdf" target="_blank" rel="noreferrer">Final report (PDF)</a></div>
+        <div class="project-tags">
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Python</span>
+        </div>
+        <p>Developed and evaluated methods to improve rejection sampling efficiency using Gaussian mixture proposals, whitening-based reparameterization, and parallelized sampling.</p>
+        <img class="fit" src="assets/images/mixture_complex_multimodal_target.png" alt="Mixture Gaussian screenshot" />
+      </article>
+
+      <article class="project-card" data-category="systems">
+        <h3>Custom OS Kernel</h3>
+        <div class="project-meta">UBC CPSC 436A &nbsp;·&nbsp; <a href="assets/pdfs/Zander_436A_Report.pdf" target="_blank" rel="noreferrer">Final report (PDF)</a> &nbsp;·&nbsp; <em>Source code unavailable due to course policy</em></div>
+        <div class="project-tags">
+          <span class="tag">Systems</span>
+          <span class="tag">C</span>
+        </div>
+        <p>Designed and implemented a custom OS kernel in C on Barrelfish OS as part of a small team, adding support for capabilities, virtual memory, multicore processing, and message passing. Implemented memory management using dual-key and augmented AVL trees, bitmaps, and linked lists for fast O(log n) allocation with low fragmentation.</p>
+        <img class="fit" src="assets/images/urpc_m6.png" alt="URPC Process" />
+      </article>
+
+      <article class="project-card" data-category="systems">
+        <h3>Parallel CPU D-Cache Simulator</h3>
+        <div class="project-meta"><a href="https://github.com/Aadit1004/ParallelCacheSim" target="_blank" rel="noreferrer">github.com/Aadit1004/ParallelCacheSim</a></div>
+        <div class="project-tags">
+          <span class="tag">Systems</span>
+          <span class="tag">C++</span>
+        </div>
+        <p>A performance-focused CLI simulator modeling multi-level D-Cache behavior in CPUs, with configurable cache sizes, associativity, replacement and write policies. Supports multi-threaded execution under the MESI protocol to evaluate cache efficiency under parallel workloads.</p>
+        <img src="assets/images/cache_sim.png" alt="Cache Sim screenshot" />
+      </article>
+
+      <article class="project-card" data-category="game">
+        <h3>Hush (UE5 Game)</h3>
+        <div class="project-meta"><a href="https://github.com/Aadit1004/Hush" target="_blank" rel="noreferrer">github.com/Aadit1004/Hush</a></div>
+        <div class="project-tags">
+          <span class="tag">Game Dev</span>
+          <span class="tag">Unreal Engine 5</span>
+        </div>
+        <p>An early remake of Silent Stalker of Level 0 with improved graphics, gameplay, and story. Optimized performance using Level Streaming, increasing frame rate stability by 20-30%. Designed Niagara particle systems and volumetric effects, maintaining visual fidelity through culling, LODs, and pooling techniques.</p>
+        <img class="center" src="assets/images/hush_2.png" alt="Hush screenshot" />
+      </article>
     </div>
-    <p>Designed and implemented a custom OS kernel in C on Barrelfish OS as part of a small team, adding support for capabilities, virtual memory, multicore processing, and message passing. Implemented memory management using dual-key and augmented AVL trees, bitmaps, and linked lists for fast O(log n) allocation with low fragmentation.</p>
-  </div>
+  </main>
 
-  <div class="project-card">
-    <h3>Parallel CPU D-Cache Simulator</h3>
-    <div class="project-meta"><a href="https://github.com/Aadit1004/ParallelCacheSim" target="_blank" rel="noreferrer">github.com/Aadit1004/ParallelCacheSim</a></div>
-    <div class="project-tags">
-      <span class="tag">Systems</span>
-      <span class="tag">C++</span>
-    </div>
-    <p>A performance-focused CLI simulator modeling multi-level D-Cache behavior in CPUs, with configurable cache sizes, associativity, replacement and write policies. Supports multi-threaded execution under the MESI protocol to evaluate cache efficiency under parallel workloads.</p>
-    <img src="assets/images/cache_sim.png" alt="Cache Sim screenshot" />
-  </div>
+  <script>
+    const filters = document.querySelector('.filters');
+    const buttons = filters.querySelectorAll('button');
+    const cards = document.querySelectorAll('.project-card');
+    filters.hidden = false;
 
-  <div class="project-card">
-    <h3>Hush (UE5 Game)</h3>
-    <div class="project-meta"><a href="https://github.com/Aadit1004/Hush" target="_blank" rel="noreferrer">github.com/Aadit1004/Hush</a></div>
-    <div class="project-tags">
-      <span class="tag">Game Dev</span>
-      <span class="tag">Unreal Engine 5</span>
-    </div>
-    <p>An early remake of Silent Stalker of Level 0 with improved graphics, gameplay, and story. Optimized performance using Level Streaming, increasing frame rate stability by 20-30%. Designed Niagara particle systems and volumetric effects, maintaining visual fidelity through culling, LODs, and pooling techniques.</p>
-    <img src="assets/images/hush_2.png" alt="Hush screenshot" />
-  </div>
-</main>
-
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+      cards.forEach(card => {
+        card.hidden = filter !== 'all' && !card.dataset.category.split(' ').includes(filter);
+      });
+    }));
+  </script>
 </body>
 </html>
