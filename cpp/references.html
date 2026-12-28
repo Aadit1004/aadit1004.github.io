@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aadit Rao - Lvalues, rvalues and passing by reference</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="cpp.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">Aadit Rao</a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../education.html">Education</a>
+        <a href="../work.html">Work</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../cpp.html">C++</a>
+        <a href="https://github.com/Aadit1004" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/aaditrao" target="_blank" rel="noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main cpp-page">
+    <h1>Lvalues, rvalues and passing by reference</h1>
+    <p>Roughly, an lvalue has a name or identity you can come back to, and an rvalue is a temporary or something you have marked as safe to move from.</p>
+
+    <h2>Template</h2>
+    <script type="text/plain">
+#include <string>
+#include <utility>
+#include <vector>
+
+void read(const std::string& s);   // no copy, can't modify; accepts temporaries
+void modify(std::string& s);       // changes the caller's object; lvalues only
+void consume(std::string&& s);     // binds to rvalues only
+
+struct Log {
+    std::vector<std::string> lines;
+
+    // Take by value, then move: copies lvalues once, never copies rvalues
+    void add(std::string line) {
+        lines.push_back(std::move(line));
+    }
+};
+
+int main() {
+    Log log;
+    std::string msg = "hello";
+    log.add(msg);              // copy: msg is unchanged
+    log.add(std::move(msg));   // move: msg is valid, but don't rely on its value
+    log.add("temporary");      // builds a temporary, then moves it
+}
+    </script>
+
+    <h2>Things that trip people up</h2>
+    <ul>
+      <li><code>std::move</code> moves nothing by itself. It is a cast that lets a move constructor or assignment be chosen.</li>
+      <li>A named <code>std::string&amp;&amp;</code> parameter is itself an lvalue, so you need <code>std::move</code> to pass it on as an rvalue.</li>
+      <li>Moving from a <code>const</code> object silently copies.</li>
+    </ul>
+    <nav class="pager" id="pager" aria-label="Topics"></nav>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="topics.js"></script>
+  <script src="cpp.js"></script>
+</body>
+</html>

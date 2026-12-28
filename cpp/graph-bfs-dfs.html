@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aadit Rao - Graph traversal: BFS and DFS</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="cpp.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">Aadit Rao</a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../education.html">Education</a>
+        <a href="../work.html">Work</a>
+        <a href="../projects.html">Projects</a>
+        <a href="../cpp.html">C++</a>
+        <a href="https://github.com/Aadit1004" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/aaditrao" target="_blank" rel="noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main cpp-page">
+    <h1>Graph traversal: BFS and DFS</h1>
+    <p>Both visit every node reachable from a start node. Use BFS for the fewest edges in an unweighted graph, and DFS for exploring components, cycles and backtracking.</p>
+    <p>Store the graph as an adjacency list: <code>adj[u]</code> holds the neighbours of <code>u</code>. Both run in O(V + E).</p>
+
+    <h2>BFS template</h2>
+    <script type="text/plain">
+#include <queue>
+#include <vector>
+
+// Returns the edge distance from start to each node (-1 if unreachable)
+std::vector<int> bfs(const std::vector<std::vector<int>>& adj, int start) {
+    std::vector<int> dist(adj.size(), -1);
+    std::queue<int> q;
+    dist[start] = 0;
+    q.push(start);
+
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();                       // pop() returns void, so read front() first
+        for (int v : adj[u]) {
+            if (dist[v] != -1) continue;
+            dist[v] = dist[u] + 1;     // mark when pushing, not when popping
+            q.push(v);
+        }
+    }
+    return dist;
+}
+    </script>
+
+    <h2>DFS template</h2>
+    <script type="text/plain">
+#include <vector>
+
+void dfs(const std::vector<std::vector<int>>& adj, int u, std::vector<bool>& visited) {
+    visited[u] = true;
+    for (int v : adj[u]) {
+        if (!visited[v]) dfs(adj, v, visited);
+    }
+}
+
+// Example use: count connected components in an undirected graph
+int countComponents(const std::vector<std::vector<int>>& adj) {
+    std::vector<bool> visited(adj.size(), false);
+    int count = 0;
+    for (int u = 0; u < static_cast<int>(adj.size()); ++u) {
+        if (visited[u]) continue;
+        ++count;
+        dfs(adj, u, visited);
+    }
+    return count;
+}
+    </script>
+
+    <h2>Common mistakes</h2>
+    <ul>
+      <li>Passing the graph by value, which copies it on every recursive call.</li>
+      <li>Recursing very deep (such as a chain of 100,000+ nodes) can overflow the stack. Use a <code>std::stack</code> instead.</li>
+    </ul>
+    <nav class="pager" id="pager" aria-label="Topics"></nav>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="topics.js"></script>
+  <script src="cpp.js"></script>
+</body>
+</html>
