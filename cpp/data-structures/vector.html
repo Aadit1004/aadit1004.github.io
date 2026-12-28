@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aadit Rao - Topic title</title>
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="../cpp.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="../../index.html">Aadit Rao</a>
+      <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../../education.html">Education</a>
+        <a href="../../work.html">Work</a>
+        <a href="../../projects.html">Projects</a>
+        <a href="../../cpp.html">C++</a>
+        <a href="https://github.com/Aadit1004" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/aaditrao" target="_blank" rel="noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main cpp-page">
+    <h1>Vectors</h1>
+    <p>Vectors behave almost the same as arrays except their size is dynamic. Unlike C-style arrays, a vector automatically 
+        manages its own memory and grows or shrinks as you add and remove elements.
+    </p>
+
+    <h2>Basic Setup and Initialization</h2>
+    <script type="text/plain">
+#include <vector>
+
+int main() {
+    std::vector<int> empty_vec; // Empty vector of integers
+    std::vector<int> sized_vec(5, 10); // 5 elements, all initialized to the value 10
+    std::vector<int> list_vec{1, 2, 3}; // Initialized with specific values
+}
+    </script>
+
+    <h2>Adding and Removing Elements</h2>
+    <p>Adding and removing elements take <a href="https://en.wikipedia.org/wiki/Amortized_analysis" target="_blank">amortized </a>O(1) 
+        time complexity if it happens at the end, otherwise O(n) anywhere else. This is because if we were to add or remove anywhere but the end, it will
+        have to shift the rest of the elements to mantain the order. 
+    </p>
+    <script type="text/plain">
+#include <vector>
+
+int main() {
+    std::vector<int> vec{10, 20};
+    vec.push_back(30); // push_back appends an item to the end
+    vec.emplace_back(40); // emplace_back(args) constructs the item in place
+    vec.insert(vec.begin() + 2, 25); // inserts 25 at index 2, O(n) time
+
+    vec.pop_back(); // removes the last element
+    vec.erase(vec.begin() + 2); // erases the element at index 2
+    vec.clear(); // clears the entire array
+}
+    </script>
+
+    <h2>Accessing Elements and Size</h2>
+    <p>To access elements in a vector, we can use <code>vec[i]</code> for fast, direct access without bound checking, or we can use
+        <code>vec.at(i)</code> for safe access that throws an <code>std::out_of_range</code> error if the index is invalid. We can also use
+        <code>vec.front()</code> and <code>vec.back()</code> to retrieve the first and last elements.
+        <br>
+        <br>
+        We can also check the size of the vector simply by calling <code>vec.size()</code> or we can check if the vector is empty or not with
+        <code>vec.empty()</code>.
+    </p>
+    <script type="text/plain">
+#include <vector>
+#include <iostream>
+
+int main() {
+    std::vector<int> vec(5);
+    vec.push_back(0); // pushes the element 0 at the end
+    vec.insert(vec.begin() + 1, 1); // inserts 1 at index 1
+
+    vec.pop_back(); // removes the last element
+    vec.erase(vec.begin() + 1); // removes the element at index 1
+
+    std::cout << vec.size(); // prints 5
+
+    if (vec.empty()) {
+        std::cout << "Vector is empty!";
+    } else {
+        std::cout << "Vector is not empty!";
+    }
+}
+    </script>
+
+    <h2>Resize and Reserve</h2>
+    <p>A vector has a <strong>size</strong> (how many elements it holds) and a <strong>capacity</strong>
+    (how many it can hold before it needs more memory). <code>resize(n)</code> changes the size,
+    adding or removing elements. <code>reserve(n)</code> only raises the capacity, which avoids
+    repeated reallocations when you know roughly how many elements are coming.</p>
+    <script type="text/plain">
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> a;
+    a.resize(5);       // size 5: {0, 0, 0, 0, 0}
+    a.push_back(1);    // size 6, the 1 goes after the zeros
+
+    std::vector<int> b;
+    b.reserve(5);      // size 0, capacity at least 5
+    b.push_back(1);    // size 1: {1}
+
+    std::cout << b.size() << " " << b.capacity();
+    // b[3] would be undefined behaviour: that element doesn't exist yet
+}
+</script>
+
+    <h2>Why Is push_back Amortized O(1)?</h2>
+    <p>Most calls to <code>push_back</code> just write into spare capacity, which is O(1). When the
+    vector is full, it allocates a bigger block and moves all n elements over, which is O(n). This stays cheap overall 
+    because the capacity grows by a constant factor, typically 2x (libstdc++, libc++) or 1.5x (MSVC), so expensive pushes 
+    get rarer as the vector grows. </p>
+<script type="text/plain">
+#include <iostream>
+#include <vector>
+
+int main() {
+    std::vector<int> vec;
+    std::size_t last = 0;
+
+    for (int i = 0; i < 100; ++i) {
+        vec.push_back(i);
+        if (vec.capacity() != last) {   // a reallocation happened
+            last = vec.capacity();
+            std::cout << "size " << vec.size() << ", capacity " << last << "\n";
+        }
+    }
+}
+</script>
+
+    <h2>Common mistakes</h2>
+    <ul>
+        <li><strong>Iterator invalidation:</strong> if <code>push_back</code> causes a reallocation, existing pointers, references and iterators into the vector become invalid.</li>
+        <li><strong>Erasing in a loop:</strong> use <code>it = vec.erase(it)</code> and only increment when you don’t erase.</li>
+        <li><strong>Parentheses vs braces:</strong> <code>vec(5, 10)</code> is five 10s, but <code>vec{5, 10}</code> is just 5 and 10.</li>
+        <li><strong>Empty vector:</strong> calling <code>front()</code>, <code>back()</code> or <code>pop_back()</code> on it is undefined behaviour.</li>
+        <li><strong>Unsigned size:</strong> <code>vec.size() - 1</code> wraps around to a huge number when the vector is empty.</li>
+        <li><strong>Passing by value:</strong> this copies the whole vector. Use <code>const std::vector&lt;int&gt;&amp;</code> to only read it.</li>
+    </ul>
+    <nav class="pager" id="pager" aria-label="Topics"></nav>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../topics.js"></script>
+  <script src="../cpp.js"></script>
+</body>
+</html>

@@ -29,12 +29,13 @@ if (list) {
 
 // Topic pages: Previous / All topics / Next
 if (pager) {
+  const base = new URL(".", document.currentScript.src); // the cpp/ folder
   const pages = TOPICS.flatMap(g => g.pages).filter(p => p.file);
-  const current = location.pathname.split("/").pop().replace(/\.html$/, "");
-  const i = pages.findIndex(p => p.file.replace(/\.html$/, "") === current);
-  const link = (href, text) => {
-    const a = document.createElement(href ? "a" : "span");
-    if (href) a.href = href;
+  const clean = path => path.replace(/\.html$/, "");
+  const i = pages.findIndex(p => clean(new URL(p.file, base).pathname) === clean(location.pathname));
+  const link = (path, text) => {
+    const a = document.createElement(path ? "a" : "span");
+    if (path) a.href = new URL(path, base).href;
     a.textContent = text;
     return a;
   };

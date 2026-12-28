@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aadit Rao - Topic title</title>
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="../cpp.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="../../index.html">Aadit Rao</a>
+      <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../../education.html">Education</a>
+        <a href="../../work.html">Work</a>
+        <a href="../../projects.html">Projects</a>
+        <a href="../../cpp.html">C++</a>
+        <a href="https://github.com/Aadit1004" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/aaditrao" target="_blank" rel="noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main cpp-page">
+    <h1>Deque</h1>
+    <p>A deque (pronounced "deck", short for double-ended queue), is like a vector except it allows for O(1) insertions and removals
+        at the back and at the front, while providing O(1) random access with indexing. Unlike vector, <code>std::deque</code>
+        does not have <code>reserve()</code> or <code>capacity()</code>.
+    </p>
+
+    <h2>Basic Syntax and Common Operations</h2>
+    <script type="text/plain">
+#include <deque>
+#include <iostream>
+
+int main() {
+    std::deque<int> dq = {20, 30};
+
+    // Insert at both ends: O(1)
+    dq.push_front(10); // {10, 20, 30}
+    dq.push_back(40); // {10, 20, 30, 40}
+
+    // Access elements: O(1)
+    std::cout << dq.front(); // prints 10
+    std::cout << dq.back(); // prints 40
+    std::cout << dq[2]; // prints 30
+    std::cout << dq.at(1); // prints 20, with bounds check
+
+    // Remove from both ends: O(1)
+    dq.pop_front(); // {20, 30, 40}
+    dq.pop_back(); // {20,30}
+}
+    </script>
+
+    <h2>How it Works</h2>
+    <p>Unlike <code>std::vector</code>, where the data is stored contiguously in memory, <code>std::deque</code>
+     allocates memory in multiple fixed-size chunks (blocks) tracked by an internal map of pointers. 
+     The default block size and map layout depend on the standard library. For example,
+    libstdc++ (GCC’s default) typically uses 512-byte blocks, libc++ (common with Clang)
+    uses 4096-byte blocks for small elements, and MSVC’s STL uses blocks of only 16 bytes,
+    so larger types get one element per block. This affects how often a deque allocates and
+    how cache-friendly it is.</p>
+
+    <h2>Common mistakes</h2>
+    <ul>
+        <li><strong>Iterators vs references:</strong> pushing to either end never moves existing elements, so references and pointers to them stay valid, but all iterators are invalidated.</li>
+        <li><strong>Inserting or erasing in the middle:</strong> this is O(n) and invalidates iterators, references and pointers.</li>
+        <li><strong>Slower iteration and indexing:</strong> the extra pointer lookup and block boundaries make it slightly slower and less cache-friendly than <code>std::vector</code>.</li>
+        <li><strong>Not contiguous:</strong> <code>&amp;dq[0] + i</code> may not point to <code>dq[i]</code>, so you can’t pass a deque to a function expecting a C-style array.</li>
+        <li><strong>No <code>reserve()</code>:</strong> you can’t preallocate space to control when allocations happen.</li>
+        <li><strong>Empty deque:</strong> calling <code>front()</code>, <code>back()</code>, <code>pop_front()</code> or <code>pop_back()</code> on it is undefined behaviour.</li>
+    </ul>
+    <nav class="pager" id="pager" aria-label="Topics"></nav>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../topics.js"></script>
+  <script src="../cpp.js"></script>
+</body>
+</html>

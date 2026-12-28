@@ -1,8 +1,8 @@
 const TOPICS = [
   { category: "Data Structures", pages: [
-    { title: "Array" },
-    { title: "Vector" },
-    { title: "Deque" },
+    { title: "Array", file: "data-structures/array.html" },
+    { title: "Vector", file: "data-structures/vector.html" },
+    { title: "Deque", file: "data-structures/deque.html" },
     { title: "Singly Linked List" },
     { title: "Doubly Linked List" },
     { title: "Set (Ordered and Unordered)" },
@@ -21,7 +21,6 @@ const TOPICS = [
     { title: "Monotonic Stack" },
     { title: "Intervals" },
     { title: "Tree Traversals (DFS and BFS)" },
-    // { title: "Graph Traversal: BFS and DFS", file: "graph-bfs-dfs.html" },
     { title: "Graph Traversal: BFS and DFS" },
     { title: "Topological Sort" },
     { title: "Disjoint Set Union" },
@@ -54,7 +53,6 @@ const TOPICS = [
   ]},
   { category: "References, Moves and Smart Pointers", pages: [
     { title: "Pointers vs References" },
-    // { title: "Lvalues, Rvalues and Parameter Passing", file: "references.html" },
     { title: "Lvalues, Rvalues and Parameter Passing" },
     { title: "Move Semantics (std::move, Rule of 5)" },
     { title: "Smart Pointers (unique_ptr, shared_ptr, weak_ptr)" },

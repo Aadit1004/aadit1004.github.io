@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aadit Rao - Arrays</title>
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+  <link rel="stylesheet" href="../cpp.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="../../index.html">Aadit Rao</a>
+      <nav class="nav">
+        <a href="../../index.html">Home</a>
+        <a href="../../education.html">Education</a>
+        <a href="../../work.html">Work</a>
+        <a href="../../projects.html">Projects</a>
+        <a href="../../cpp.html">C++</a>
+        <a href="https://github.com/Aadit1004" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/aaditrao" target="_blank" rel="noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main cpp-page">
+    <h1>Arrays</h1>
+    <p>Arrays are one of the most basic and important data structures in programming. An array holds
+      a list of values of the same type under one name, instead of one variable per value. It has a
+      fixed size and is contiguous in memory, so you can jump straight to any position by its index in
+      O(1) time.</p>
+
+    <h2>C-style Arrays vs std::array</h2>
+    <p>C++ has the C-style array, inherited from C, and <code>std::array</code>, a container added in
+      C++11. A C-style array is a raw block of elements. <code>std::array</code> wraps the same kind of
+      block in a class that knows its size, can be copied, and works well with STL algorithms.
+      Its size must still be known at compile time.</p>
+
+    <h2>Declaring and initializing</h2>
+    <h3>C-style</h3>
+    <script type="text/plain">
+void declare() {
+    int a[5];                    // uninitialized: don't read before writing
+    int b[5] = {1, 2, 3, 4, 5};
+    int c[5] = {1, 2};           // {1, 2, 0, 0, 0}
+    int d[5]{};                  // all zeros
+    int e[] = {1, 2, 3};         // size compiled as 3
+}
+    </script>
+
+    <h3>std::array</h3>
+    <script type="text/plain">
+#include <array>
+
+int main() {
+    std::array<int, 5> a;                    // uninitialized here too
+    std::array<int, 5> b = {1, 2, 3, 4, 5};
+    std::array<int, 5> c{1, 2};              // {1, 2, 0, 0, 0}
+    std::array<int, 5> d{};                  // all zeros
+    std::array e{1, 2, 3};                   // compiles to std::array<int, 3>
+}
+    </script>
+
+    <h2>Reading and writing</h2>
+    <script type="text/plain">
+#include <array>
+
+int main() {
+    int c[3] = {10, 20, 30};
+    std::array<int, 3> s = {10, 20, 30};
+
+    // C-style  
+    int x = c[0];        // read
+    c[1] = 25;           // write
+
+    // std::array
+    int y = s[0];        // read, no bounds check
+    s[1] = 25;           // write, no bounds check
+    int z = s.at(2);     // checked: throws std::out_of_range if invalid
+    int first = s.front(); // returns 10
+    int last = s.back();   // returns 30
+}
+    </script>
+
+    <h2>Iterating</h2>
+    <h3>C-style</h3>
+    <script type="text/plain">
+#include <cstddef>
+#include <iostream>
+#include <iterator>
+
+int main() {
+    int arr[3] = {1, 2, 3};
+
+    for (std::size_t i = 0; i < std::size(arr); i++) {
+        std::cout << arr[i];
+    }
+
+    for (int x : arr) {
+        std::cout << x;
+    }
+
+    for (int& x : arr) {
+        x *= 2; // modify in place
+    }
+
+    for (auto it = std::begin(arr); it != std::end(arr); it++) {
+        std::cout << *it; // iterator style (pointers)
+    }
+}
+    </script>
+
+    <h3>std::array</h3>
+    <script type="text/plain">
+#include <array>
+#include <cstddef>
+#include <iostream>
+
+void iterate() {
+    std::array<int, 3> arr = {1, 2, 3};
+
+    for (std::size_t i = 0; i < arr.size(); i++) {
+        std::cout << arr[i];
+    }
+
+    for (int x : arr) {
+        std::cout << x;
+    }
+
+    for (int& x : arr) {
+        x *= 2; // modify in place
+    }
+
+    for (auto it = arr.begin(); it != arr.end(); it++) {
+        std::cout << *it; // iterator style (pointers)
+    }
+
+    for (auto it = arr.rbegin(); it != arr.rend(); it++) {
+        std::cout << *it;  // reverse traversal
+    }
+}
+    </script>
+
+    <h2>Common Mistakes and Downsides</h2>
+    <ul>
+      <li><strong>Out of bounds:</strong> <code>arr[5]</code> on a size 5 array is undefined behaviour, for both kinds.</li>
+      <li><strong>Pointer decay:</strong> a C-style array passed to a function usually becomes a pointer to its first element, so the size is lost.</li>
+      <li><strong>No copying or assigning:</strong> <code>v1 = v2</code> doesn’t compile for C-style arrays. It copies every element with <code>std::array</code>.</li>
+      <li><strong>Comparing:</strong> <code>v1 == v2</code> on C-style arrays compares addresses, not contents. <code>std::array</code> compares contents.</li>
+      <li><strong>Fixed size:</strong> neither can grow. For dynamic sizes, use <code>std::vector</code>.</li>
+    </ul>
+
+    <h3>Pointer decay</h3>
+    <p>Pointer decay is when a C-style array automatically turns into a pointer to its first element, 
+        most often when you pass it to a function. The function only receives an address, so it no l
+        onger knows how many elements there are. That's why you usually pass the size as a second argument.
+        <code>std::array</code> doesn't decay, because its size is part of its type.</p>
+    <script type="text/plain">
+#include <array>
+#include <cstddef>
+
+void decayed(int arr[]) {}       // really int* arr, the size is gone
+void withSize(int* arr, std::size_t n) {}
+void keepsSize(const std::array<int, 5>& arr) {}   // size is part of the type
+    </script>
+    <nav class="pager" id="pager" aria-label="Topics"></nav>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="../topics.js"></script>
+  <script src="../cpp.js"></script>
+</body>
+</html>

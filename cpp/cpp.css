@@ -21,3 +21,10 @@
   color: inherit;
 }
 .topic-group ul { margin-bottom: 0; }
+
+.cpp-page :not(pre) > code {
+  background: #f3f4f6;
+  border-radius: 5px;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
