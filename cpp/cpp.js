@@ -48,7 +48,7 @@ if (pager) {
   );
 }
 
-// Code blocks: written as plain text, so < and > never need escaping
+// Code blocks written as plain text
 for (const src of document.querySelectorAll('script[type="text/plain"]')) {
   const pre = document.createElement("pre");
   const code = document.createElement("code");
